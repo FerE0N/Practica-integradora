@@ -3,71 +3,7 @@
 
 import React, { useState, useMemo } from "react";
 import { MetricCard, MetricCardProps } from "../components/MetricCard";
-
-// Strictly typed recent transaction interface
-interface Transaction {
-  id: string;
-  user: {
-    name: string;
-    email: string;
-    avatar: string;
-  };
-  amount: string;
-  status: "Completed" | "Pending" | "Failed";
-  date: string;
-  category: string;
-}
-
-const INITIAL_TRANSACTIONS: Transaction[] = [
-  {
-    id: "TX-9021",
-    user: {
-      name: "Sophia Martinez",
-      email: "sophia.m@example.com",
-      avatar: "SM",
-    },
-    amount: "+$1,250.00",
-    status: "Completed",
-    date: "Just now",
-    category: "Pro License",
-  },
-  {
-    id: "TX-9020",
-    user: {
-      name: "Alex Johnson",
-      email: "alex.j@example.com",
-      avatar: "AJ",
-    },
-    amount: "+$320.00",
-    status: "Completed",
-    date: "10 mins ago",
-    category: "Enterprise Plan",
-  },
-  {
-    id: "TX-9019",
-    user: {
-      name: "Marcus Vance",
-      email: "marcus.v@example.com",
-      avatar: "MV",
-    },
-    amount: "+$89.00",
-    status: "Pending",
-    date: "1 hour ago",
-    category: "Developer Monthly",
-  },
-  {
-    id: "TX-9018",
-    user: {
-      name: "Elena Rostova",
-      email: "elena.r@example.com",
-      avatar: "ER",
-    },
-    amount: "-$45.50",
-    status: "Failed",
-    date: "3 hours ago",
-    category: "API Overages",
-  },
-];
+import { INITIAL_TRANSACTIONS, Transaction } from "../informacion/transactions";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -197,8 +133,8 @@ export default function Home() {
                 key={t}
                 onClick={() => setTimeframe(t)}
                 className={`rounded-lg px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 ${timeframe === t
-                    ? "bg-white text-zinc-950 shadow-sm dark:bg-zinc-700 dark:text-white"
-                    : "text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+                  ? "bg-white text-zinc-950 shadow-sm dark:bg-zinc-700 dark:text-white"
+                  : "text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
                   }`}
               >
                 {t}
@@ -308,8 +244,8 @@ export default function Home() {
                       </td>
                       <td
                         className={`py-3.5 px-4 text-right font-semibold ${tx.amount.startsWith("+")
-                            ? "text-emerald-600 dark:text-emerald-400"
-                            : "text-zinc-600 dark:text-zinc-300"
+                          ? "text-emerald-600 dark:text-emerald-400"
+                          : "text-zinc-600 dark:text-zinc-300"
                           }`}
                       >
                         {tx.amount}
@@ -317,10 +253,10 @@ export default function Home() {
                       <td className="py-3.5 px-4 text-right">
                         <span
                           className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${tx.status === "Completed"
-                              ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                              : tx.status === "Pending"
-                                ? "bg-amber-500/10 text-amber-700 dark:text-amber-300"
-                                : "bg-rose-500/10 text-rose-700 dark:text-rose-300"
+                            ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                            : tx.status === "Pending"
+                              ? "bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                              : "bg-rose-500/10 text-rose-700 dark:text-rose-300"
                             }`}
                         >
                           {tx.status}
